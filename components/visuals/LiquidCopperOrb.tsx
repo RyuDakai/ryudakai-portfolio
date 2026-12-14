@@ -251,8 +251,14 @@ export function LiquidCopperOrb({
 
     const clock = new THREE.Clock();
     let rafId = 0;
+    let isVisible = true;
 
     const animate = () => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const elapsed = clock.getElapsedTime();
       smoothPointer.lerp(targetPointer, 0.07);
       orbUniforms.uPointer.value.copy(smoothPointer);
@@ -276,10 +282,53 @@ export function LiquidCopperOrb({
       }
     };
 
+    const resumeIfNeeded = () => {
+      if (prefersReduced || rafId !== 0 || !isVisible || document.hidden) return;
+      clock.getDelta();
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) {
+          resumeIfNeeded();
+        } else if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        resumeIfNeeded();
+      }
+    };
+
+    const onOverdrive = () => {
+      pulseVal = 1.45;
+      energyRef.current = 1.0;
+      setEnergyMode("kinetic");
+      resumeIfNeeded();
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("ryudakai:overdrive", onOverdrive);
+
     animate();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("ryudakai:overdrive", onOverdrive);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
       orbGeo.dispose();

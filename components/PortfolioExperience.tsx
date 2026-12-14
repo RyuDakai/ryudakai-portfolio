@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectCaseStudy } from "@/lib/portfolio-data";
 import { IntroCurtain } from "@/components/visuals/IntroCurtain";
 import { SpatialCopperField } from "@/components/visuals/SpatialCopperField";
@@ -17,10 +17,54 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 import { ProjectDrawer } from "@/components/sections/ProjectDrawer";
 import { CommandPalette } from "@/components/ui/CommandPalette";
+import { CopperOverdriveModal } from "@/components/ui/CopperOverdriveModal";
+
+const KONAMI_SEQUENCE = [
+  "arrowup",
+  "arrowup",
+  "arrowdown",
+  "arrowdown",
+  "arrowleft",
+  "arrowright",
+  "arrowleft",
+  "arrowright",
+  "b",
+  "a",
+];
 
 export function PortfolioExperience() {
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [easterEggOpen, setEasterEggOpen] = useState(false);
+  const konamiBufferRef = useRef<string[]>([]);
+
+  const triggerEasterEgg = useCallback(() => {
+    window.dispatchEvent(new CustomEvent("ryudakai:overdrive"));
+    setEasterEggOpen(true);
+  }, []);
+
+  // Hidden Konami Code listener
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea")) return;
+
+      const key = e.key.toLowerCase();
+      const next = [...konamiBufferRef.current, key].slice(-KONAMI_SEQUENCE.length);
+      konamiBufferRef.current = next;
+
+      if (
+        next.length === KONAMI_SEQUENCE.length &&
+        next.every((k, idx) => k === KONAMI_SEQUENCE[idx])
+      ) {
+        konamiBufferRef.current = [];
+        triggerEasterEgg();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [triggerEasterEgg]);
 
   return (
     <div className="relative min-h-screen bg-obsidian text-cream">
@@ -40,7 +84,10 @@ export function PortfolioExperience() {
       <MagneticCursor />
 
       {/* Fixed Obsidian Navigation */}
-      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <Navbar
+        onOpenCommand={() => setCommandOpen(true)}
+        onTriggerEasterEgg={triggerEasterEgg}
+      />
 
       {/* Right-Edge Act Progress Ruler (xl+) */}
       <ScrollRail />
@@ -69,6 +116,13 @@ export function PortfolioExperience() {
         open={commandOpen}
         onOpenChange={setCommandOpen}
         onSelectProject={setSelectedProject}
+        onTriggerEasterEgg={triggerEasterEgg}
+      />
+
+      {/* Hidden Copper Overdrive + Snake Easter Egg */}
+      <CopperOverdriveModal
+        open={easterEggOpen}
+        onClose={() => setEasterEggOpen(false)}
       />
     </div>
   );

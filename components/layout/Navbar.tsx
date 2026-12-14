@@ -8,12 +8,24 @@ import { Magnetic } from "@/components/motion/MagneticButton";
 
 type NavbarProps = {
   onOpenCommand: () => void;
+  onTriggerEasterEgg: () => void;
 };
 
-export function Navbar({ onOpenCommand }: NavbarProps) {
+export function Navbar({ onOpenCommand, onTriggerEasterEgg }: NavbarProps) {
   const { lang, toggleLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [secretClicks, setSecretClicks] = useState(0);
+
+  const handleBrandClick = () => {
+    const next = secretClicks + 1;
+    if (next >= 5) {
+      setSecretClicks(0);
+      onTriggerEasterEgg();
+    } else {
+      setSecretClicks(next);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -49,10 +61,17 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
         <div className="mx-auto flex h-16 sm:h-18 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a
             href="#top"
+            onClick={handleBrandClick}
             className="group inline-flex items-center gap-3 focus-visible:outline-copper"
             aria-label="Benjamín Morales — Inicio"
           >
-            <span className="flex h-8 w-8 items-center justify-center border border-copper bg-copper/15 font-display text-xs font-extrabold tracking-tight text-cream transition-colors group-hover:bg-copper group-hover:text-ink">
+            <span
+              className={`flex h-8 w-8 items-center justify-center border border-copper font-display text-xs font-extrabold tracking-tight transition-all ${
+                secretClicks >= 3
+                  ? "bg-copper text-ink scale-105 shadow-[0_0_16px_rgba(254,80,0,0.75)]"
+                  : "bg-copper/15 text-cream group-hover:bg-copper group-hover:text-ink"
+              }`}
+            >
               BM
             </span>
             <span className="font-mono text-xs font-semibold tracking-[0.18em] text-cream uppercase">

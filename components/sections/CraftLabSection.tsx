@@ -98,8 +98,8 @@ export function CraftLabSection() {
           <div className="lg:col-span-4">
             <p className="text-sm sm:text-base leading-relaxed text-cream-muted max-w-[44ch]">
               {isEs
-                ? "Tres micro-simulaciones basadas en mecanismos reales que construí para CobreWash, NuamTax y CADO."
-                : "Three interactive micro-simulations modeled on real engineering mechanisms shipped in CobreWash, NuamTax, and CADO."}
+                ? "Tres micro-simulaciones basadas en mecanismos reales desarrollados en equipo para CobreWash, NuamTax y CADO."
+                : "Three interactive micro-simulations modeled on real team-built mechanisms shipped in CobreWash, NuamTax, and CADO."}
             </p>
           </div>
         </div>

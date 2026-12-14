@@ -200,8 +200,15 @@ export function SpatialCopperField() {
       renderer.setSize(w, h);
     };
 
+    const onOverdrive = () => {
+      if (prefersReduced) return;
+      terrainUniforms.uShockOrigin.value.set(0, 0);
+      terrainUniforms.uShockAge.value = 0.0;
+    };
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("ryudakai:overdrive", onOverdrive);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
 
@@ -253,6 +260,7 @@ export function SpatialCopperField() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("ryudakai:overdrive", onOverdrive);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);

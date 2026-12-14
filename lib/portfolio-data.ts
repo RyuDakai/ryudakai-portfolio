@@ -13,6 +13,7 @@ export type ProjectCaseStudy = {
   id: ProjectId;
   index: string;
   org: string;
+  teamRole: string;
   name: string;
   tagline: string;
   year: string;
@@ -121,6 +122,7 @@ export type PortfolioDictionary = {
     problemLabel: string;
     solutionLabel: string;
     deliverablesLabel: string;
+    teamRoleLabel: string;
     stackLabel: string;
     closeLabel: string;
     expandImageLabel: string;
@@ -225,7 +227,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
       lastName: "MORALES",
       role: "Desarrollo Full-Stack · Arquitectura Web & Multiplataforma",
       positioning:
-        "Diseño y construyo software real de principio a fin: intranets operacionales con QR, ecosistemas Web + Móvil KMP, plataformas clínicas en producción y procesamiento masivo de datos.",
+        "Diseño y desarrollo software real junto a equipos de ingeniería: intranets operacionales con QR, ecosistemas Web + Móvil KMP, plataformas clínicas en producción y procesamiento masivo de datos.",
       ctaPrimary: "Explorar casos de estudio",
       ctaSecondary: "Iniciar conversación",
       scrollHint: "Desliza o haz clic en el campo 3D",
@@ -238,15 +240,15 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
     manifesto: {
       eyebrow: "ENFOQUE DE INGENIERÍA",
       headline: "Código claro, diseño con intención y sistemas que responden en producción.",
-      lead: "No construyo demos vacías: cada arquitectura que muestro nació de un problema operativo real, con usuarios reales y restricciones concretas de negocio.",
+      lead: "No mostramos demos vacías: cada sistema nació en equipo a partir de un problema operativo real, con usuarios reales y restricciones concretas de negocio.",
       ribbonText: "INGENIERÍA · ARQUITECTURA · PRODUCCIÓN · COBRETECH · CALAMA · ",
       pillars: [
         {
           index: "01",
           title: "Proyecto de título y producción real",
           description:
-            "Lidero CobreWash (ecosistema web/intranet QR + app móvil Kotlin KMP para Lavandería El Cobre), además de cadocalama.cl, NuamTax y ACG Desktop.",
-          metricTag: "4 SISTEMAS VERIFICABLES",
+            "Co-desarrollamos CobreWash (Proyecto de Título junto al equipo de CobreTech para Lavandería El Cobre), además de colaborar en cadocalama.cl, NuamTax y ACG Desktop.",
+          metricTag: "4 SISTEMAS EN EQUIPO",
         },
         {
           index: "02",
@@ -268,13 +270,14 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
       eyebrow: "CASOS DE ESTUDIO SELECCIONADOS",
       title: "Sistemas construidos",
       subtitle:
-        "Comenzando por CobreWash (mi Proyecto de Título), recorre cuatro sistemas reales con su vista en producción y diagrama interactivo de arquitectura.",
+        "Comenzando por CobreWash (nuestro Proyecto de Título en CobreTech), recorre cuatro sistemas reales desarrollados en equipo con su vista en producción y diagrama de arquitectura.",
       inspectLabel: "Inspeccionar arquitectura",
       visitLabel: "Abrir en producción",
       repoLabel: "Ver código en GitHub",
       problemLabel: "Desafío operativo",
       solutionLabel: "Arquitectura implementada",
       deliverablesLabel: "Entregables verificables",
+      teamRoleLabel: "Equipo & rol",
       stackLabel: "Stack principal",
       closeLabel: "Cerrar panel",
       expandImageLabel: "Ampliar captura",
@@ -286,6 +289,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "cobrewash",
           index: "01",
           org: "CobreTech",
+          teamRole: "Co-Founder & Desarrollo Full-Stack (Equipo CobreTech)",
           name: "CobreWash · Lavandería El Cobre",
           tagline: "Proyecto de Título: sitio público, trazabilidad QR para clientes e intranet operativa sincronizada con app móvil KMP",
           year: "2026",
@@ -322,6 +326,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "cado",
           index: "02",
           org: "NovaCore-TI",
+          teamRole: "Desarrollo Full-Stack Colaborativo (Equipo NovaCore-TI)",
           name: "CADO Odontología",
           tagline: "Sitio clínico en producción, agenda con control de concurrencia y gestión documental PDF",
           year: "2026",
@@ -356,6 +361,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "nuamtax",
           index: "03",
           org: "CobreTech",
+          teamRole: "Co-Founder & Desarrollo Full-Stack (Equipo CobreTech)",
           name: "NuamTax · Gestión Tributaria + IA",
           tagline: "Validación masiva de 5,000+ registros CSV, reportes estilo DJ y asistente Gemini AI",
           year: "2025",
@@ -390,6 +396,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "acg",
           index: "04",
           org: "AppaTec",
+          teamRole: "Desarrollo Desktop & Backend (Equipo AppaTec)",
           name: "ACG · Contratos Electrónicos",
           tagline: "Software Windows Desktop para generación guiada y firma electrónica laboral",
           year: "2024",
@@ -477,7 +484,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
     trajectory: {
       eyebrow: "TRAYECTORIA & FORMACIÓN",
       title: "Evolución paso a paso",
-      subtitle: "Del inicio en ingeniería a liderar mi Proyecto de Título y co-fundar software en producción.",
+      subtitle: "Del inicio en ingeniería a desarrollar en equipo nuestro Proyecto de Título y software en producción.",
       currentBadge: "ACTUALIDAD",
       nodes: [
         {
@@ -510,7 +517,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           title: "CobreWash, CADO y Titulación",
           org: "CobreTech · NovaCore-TI · INACAP",
           description:
-            "Co-Founder en CobreTech desarrollando CobreWash como Proyecto de Título (Next.js 16 + Kotlin KMP) y puesta en producción de cadocalama.cl.",
+            "Co-Founder en CobreTech desarrollando en equipo CobreWash como Proyecto de Título (Next.js 16 + Kotlin KMP) y colaborando en el lanzamiento de cadocalama.cl.",
           current: true,
         },
       ],
@@ -593,7 +600,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
       lastName: "MORALES",
       role: "Full-Stack Development · Web & Cross-Platform Architecture",
       positioning:
-        "I design and ship real software end-to-end: QR-tracked operational intranets, Web + KMP mobile ecosystems, live clinical platforms, and bulk data pipelines.",
+        "I design and build real software alongside engineering teams: QR-tracked operational intranets, Web + KMP mobile ecosystems, live clinical platforms, and bulk data pipelines.",
       ctaPrimary: "Explore case studies",
       ctaSecondary: "Start a conversation",
       scrollHint: "Scroll or click the 3D field",
@@ -606,15 +613,15 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
     manifesto: {
       eyebrow: "ENGINEERING APPROACH",
       headline: "Clear code, intentional craft, and software built to hold up in production.",
-      lead: "No empty showcase mockups: every system featured here was built around real operational bottlenecks, real users, and concrete business constraints.",
+      lead: "No empty showcase mockups: every system featured here was engineered collaboratively around real operational bottlenecks, real users, and concrete business constraints.",
       ribbonText: "ENGINEERING · ARCHITECTURE · PRODUCTION · COBRETECH · CALAMA · ",
       pillars: [
         {
           index: "01",
           title: "Capstone & real production builds",
           description:
-            "Leading CobreWash (QR web/intranet + Kotlin KMP mobile app for Lavandería El Cobre), alongside cadocalama.cl, NuamTax, and ACG Desktop.",
-          metricTag: "4 VERIFIABLE SYSTEMS",
+            "Co-developing CobreWash (our Capstone Project with the CobreTech team for Lavandería El Cobre), alongside team contributions to cadocalama.cl, NuamTax, and ACG Desktop.",
+          metricTag: "4 TEAM-BUILT SYSTEMS",
         },
         {
           index: "02",
@@ -636,13 +643,14 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
       eyebrow: "SELECTED CASE STUDIES",
       title: "Shipped systems",
       subtitle:
-        "Starting with CobreWash (my Capstone Project), explore four real-world systems with live production previews and interactive architecture diagrams.",
+        "Starting with CobreWash (our Capstone Project at CobreTech), explore four real-world team-built systems with live production previews and interactive architecture diagrams.",
       inspectLabel: "Inspect architecture",
       visitLabel: "Open live site",
       repoLabel: "View GitHub repo",
       problemLabel: "Operational challenge",
       solutionLabel: "Implemented architecture",
       deliverablesLabel: "Verifiable deliverables",
+      teamRoleLabel: "Team & role",
       stackLabel: "Core stack",
       closeLabel: "Close drawer",
       expandImageLabel: "Expand screenshot",
@@ -654,6 +662,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "cobrewash",
           index: "01",
           org: "CobreTech",
+          teamRole: "Co-Founder & Full-Stack Development (CobreTech Team)",
           name: "CobreWash · Lavandería El Cobre",
           tagline: "Capstone Project: public storefront, QR order tracking, and operational intranet synced with a KMP mobile app",
           year: "2026",
@@ -690,6 +699,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "cado",
           index: "02",
           org: "NovaCore-TI",
+          teamRole: "Collaborative Full-Stack Engineering (NovaCore-TI Team)",
           name: "CADO Odontología",
           tagline: "Live clinical platform, concurrency-safe booking, and PDF document workflows",
           year: "2026",
@@ -724,6 +734,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "nuamtax",
           index: "03",
           org: "CobreTech",
+          teamRole: "Co-Founder & Full-Stack Development (CobreTech Team)",
           name: "NuamTax · Tax Workflow + AI",
           tagline: "Bulk 5,000+ CSV record validation, structured tax reports, and Gemini AI assistant",
           year: "2025",
@@ -758,6 +769,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           id: "acg",
           index: "04",
           org: "AppaTec",
+          teamRole: "Desktop & Backend Engineering (AppaTec Team)",
           name: "ACG · Electronic Contracts",
           tagline: "Windows Desktop application for guided employment contract generation and e-signature",
           year: "2024",
@@ -845,7 +857,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
     trajectory: {
       eyebrow: "JOURNEY & EDUCATION",
       title: "Step-by-step progression",
-      subtitle: "From engineering foundations to leading my Capstone Project and co-founding production software.",
+      subtitle: "From engineering foundations to building our Capstone Project and production software in teams.",
       currentBadge: "PRESENT",
       nodes: [
         {
@@ -878,7 +890,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDictionary> = {
           title: "CobreWash, CADO & Graduation",
           org: "CobreTech · NovaCore-TI · INACAP",
           description:
-            "Co-Founder at CobreTech delivering CobreWash as my Capstone Project (Next.js 16 + Kotlin KMP) and launching cadocalama.cl.",
+            "Co-Founder at CobreTech co-developing CobreWash as our Capstone Project (Next.js 16 + Kotlin KMP) and collaborating on cadocalama.cl.",
           current: true,
         },
       ],

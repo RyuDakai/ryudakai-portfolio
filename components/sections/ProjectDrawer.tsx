@@ -113,6 +113,13 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   <p className="text-base text-cream-muted leading-relaxed">
                     {project.tagline}
                   </p>
+
+                  <div className="border-l-2 border-copper bg-obsidian-surface px-4 py-2.5 font-mono text-xs text-cream">
+                    <span className="text-copper uppercase tracking-[0.14em] mr-2">
+                      {t.projects.teamRoleLabel}:
+                    </span>
+                    <span>{project.teamRole}</span>
+                  </div>
                 </div>
 
                 <div className="group relative aspect-video w-full overflow-hidden border border-line-dark bg-obsidian-surface">

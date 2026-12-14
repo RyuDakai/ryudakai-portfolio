@@ -28,9 +28,15 @@ type CommandPaletteProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelectProject: (project: ProjectCaseStudy) => void;
+  onTriggerEasterEgg: () => void;
 };
 
-export function CommandPalette({ open, onOpenChange, onSelectProject }: CommandPaletteProps) {
+export function CommandPalette({
+  open,
+  onOpenChange,
+  onSelectProject,
+  onTriggerEasterEgg,
+}: CommandPaletteProps) {
   const { t, toggleLang } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
@@ -130,11 +136,31 @@ export function CommandPalette({ open, onOpenChange, onSelectProject }: CommandP
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    return items.filter(
+
+    const secretMatch = ["snake", "overdrive", "atacama", "secret", "konami"].some((kw) =>
+      kw.includes(q) || q.includes(kw)
+    );
+
+    const matches = items.filter(
       (item) =>
         item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)
     );
-  }, [items, query]);
+
+    if (secretMatch) {
+      matches.unshift({
+        id: "secret-overdrive",
+        group: "actions",
+        label: "Copper Overdrive // Snake",
+        meta: "EASTER EGG",
+        run: () => {
+          onOpenChange(false);
+          onTriggerEasterEgg();
+        },
+      });
+    }
+
+    return matches;
+  }, [items, query, onOpenChange, onTriggerEasterEgg]);
 
   useEffect(() => {
     setActiveIndex(0);

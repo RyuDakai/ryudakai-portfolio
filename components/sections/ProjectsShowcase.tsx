@@ -9,10 +9,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   ExternalLink,
   Eye,
   Layers,
+  Users,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import type { ProjectCaseStudy } from "@/lib/portfolio-data";
@@ -81,13 +84,38 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
   }, [count]);
 
   const jumpToPanel = (index: number) => {
-    setActiveIdx(index);
+    const clamped = Math.max(0, Math.min(count - 1, index));
+    setActiveIdx(clamped);
     const st = triggerRef.current;
     if (st && count > 1) {
-      const targetY = st.start + (st.end - st.start) * (index / (count - 1));
+      const targetY = st.start + (st.end - st.start) * (clamped / (count - 1));
       window.scrollTo({ top: targetY, behavior: "smooth" });
     }
   };
+
+  // Keyboard ArrowLeft / ArrowRight support when viewing the pinned horizontal reel
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (window.innerWidth < 1024) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, [role='dialog']")) return;
+      if (document.querySelector("[role='dialog']")) return;
+
+      const st = triggerRef.current;
+      if (!st || !st.isActive) return;
+
+      e.preventDefault();
+      const next = e.key === "ArrowRight" ? activeIdx + 1 : activeIdx - 1;
+      if (next >= 0 && next < count) {
+        jumpToPanel(next);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIdx, count]);
 
   return (
     <section
@@ -121,8 +149,29 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
               </h2>
             </div>
 
-            {/* Chapter Pills + Preview/Blueprint Toggle */}
-            <div className="flex items-center gap-3">
+            {/* Chapter Pills + Prev/Next Arrows + Preview/Blueprint Toggle */}
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => jumpToPanel(activeIdx - 1)}
+                  disabled={activeIdx === 0}
+                  aria-label={lang === "es" ? "Proyecto anterior" : "Previous project"}
+                  className="flex h-8 w-8 items-center justify-center border border-line-dark bg-obsidian-surface text-cream hover:border-copper hover:text-copper disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToPanel(activeIdx + 1)}
+                  disabled={activeIdx === count - 1}
+                  aria-label={lang === "es" ? "Siguiente proyecto" : "Next project"}
+                  className="flex h-8 w-8 items-center justify-center border border-line-dark bg-obsidian-surface text-cream hover:border-copper hover:text-copper disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+
               <div className="flex items-center gap-1.5">
                 {t.projects.items.map((proj, idx) => {
                   const isActive = idx === activeIdx;
@@ -259,6 +308,11 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                     <h3 className="display-editorial text-2xl xl:text-3xl text-cream">
                       {project.name}
                     </h3>
+
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] text-copper">
+                      <Users className="h-3.5 w-3.5 shrink-0" />
+                      <span>{project.teamRole}</span>
+                    </div>
 
                     <p className="text-sm leading-relaxed text-cream-muted">
                       {project.tagline}
@@ -443,6 +497,10 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 </div>
 
                 <h3 className="font-display text-2xl font-bold text-cream">{project.name}</h3>
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-copper">
+                  <Users className="h-3.5 w-3.5 shrink-0" />
+                  <span>{project.teamRole}</span>
+                </div>
                 <p className="text-sm text-cream-muted leading-relaxed">{project.tagline}</p>
 
                 <div className="flex flex-wrap gap-1.5">
