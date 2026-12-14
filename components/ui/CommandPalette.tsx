@@ -137,7 +137,7 @@ export function CommandPalette({
     const q = query.trim().toLowerCase();
     if (!q) return items;
 
-    const secretMatch = ["snake", "overdrive", "atacama", "secret", "konami"].some((kw) =>
+    const secretMatch = ["cobreloa", "zorro", "arquero", "calama", "overdrive", "secret", "konami"].some((kw) =>
       kw.includes(q) || q.includes(kw)
     );
 
@@ -150,7 +150,7 @@ export function CommandPalette({
       matches.unshift({
         id: "secret-overdrive",
         group: "actions",
-        label: "Copper Overdrive // Snake",
+        label: "Zorro Arquero // Cobreloa",
         meta: "EASTER EGG",
         run: () => {
           onOpenChange(false);

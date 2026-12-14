@@ -17,7 +17,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 import { ProjectDrawer } from "@/components/sections/ProjectDrawer";
 import { CommandPalette } from "@/components/ui/CommandPalette";
-import { CopperOverdriveModal } from "@/components/ui/CopperOverdriveModal";
+import { ZorroArqueroModal } from "@/components/ui/ZorroArqueroModal";
 
 const KONAMI_SEQUENCE = [
   "arrowup",
@@ -119,8 +119,8 @@ export function PortfolioExperience() {
         onTriggerEasterEgg={triggerEasterEgg}
       />
 
-      {/* Hidden Copper Overdrive + Snake Easter Egg */}
-      <CopperOverdriveModal
+      {/* Hidden Zorro Arquero (Cobreloa) Easter Egg */}
+      <ZorroArqueroModal
         open={easterEggOpen}
         onClose={() => setEasterEggOpen(false)}
       />
