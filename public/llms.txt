@@ -1,0 +1,14 @@
+# Benjamín Morales (@RyuDakai) — Portfolio
+
+> Computer Engineering graduating candidate (INACAP, Calama, Chile), Full-Stack Developer, and Co-Founder at CobreTech.
+
+## Verified Production & Shipped Projects
+- CobreWash · Lavandería El Cobre (CobreTech, 2026 — Capstone Project): Public web, QR order traceability, and operational intranet at https://lavanderia-elcobre.vercel.app synced with Kotlin Multiplatform mobile app — Next.js 16, React 19, Firebase Data Connect (PostgreSQL), Vitest.
+- CADO Odontología (NovaCore-TI, 2026): Live clinical web platform at https://www.cadocalama.cl — Next.js 16, React 19, TypeScript, Supabase, PostgreSQL, TipTap 3, PDFKit/PDF.js, Google APIs, PGlite concurrency tests.
+- NuamTax (CobreTech, 2025): Bulk tax CSV validation platform tested with 5,000+ records and Gemini AI assistant at https://nuamtax.vercel.app — Next.js, TypeScript, Firebase, Gemini AI.
+- ACG · Contratos Electrónicos (AppaTec, 2024): Windows Desktop software for automated labor contract generation and e-signature — Flutter, Dart, Flask, Python, MySQL.
+
+## Verified Profiles
+- GitHub: https://github.com/RyuDakai
+- CobreTech: https://github.com/CobreTech
+- NovaCore-TI: https://github.com/NovaCore-TI
